@@ -3,25 +3,31 @@ package net.darren.job_tracker_api.controller;
 import net.darren.job_tracker_api.model.JobApplication;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.client.RestTestClient;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.context.WebApplicationContext;
 
 import java.time.LocalDateTime;
 
 @SpringBootTest
+@Transactional
 class JobApplicationControllerTest {
 
-    private RestTestClient restTemplate;
+    @Autowired
+    private WebApplicationContext applicationContext;
+    private RestTestClient restTestClient;
 
     @BeforeEach
     void beforeEach() {
-        restTemplate = RestTestClient.bindToController(JobApplicationController.class).build();
+        restTestClient = RestTestClient.bindToApplicationContext(applicationContext).build();
     }
 
     @Test
     void getJobApplication() {
 
-        restTemplate.get()
+        restTestClient.get()
                 .uri("/application/1")
                 .exchange()
                 .expectStatus()
